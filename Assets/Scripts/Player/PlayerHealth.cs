@@ -25,7 +25,11 @@ public class PlayerHealth : MonoBehaviour
 
         if (hp <= 0)
         {
-            GameManager.Instance.GameOver();
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.GameOver();
+            }
+
             Destroy(gameObject);
             return;
         }
@@ -35,7 +39,10 @@ public class PlayerHealth : MonoBehaviour
 
     void UpdateHPText()
     {
-        hpText.text = "HP : " + hp;
+        if (hpText != null)
+        {
+            hpText.text = "HP : " + hp;
+        }
     }
 
     IEnumerator InvincibleCoroutine()

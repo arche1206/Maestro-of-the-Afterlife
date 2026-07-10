@@ -41,6 +41,21 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 3123319773
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: EnemyBullet
+    uniqueID: 2918307933
+    locked: 0
+  - name: Bullet
+    uniqueID: 2401476635
+    locked: 0
+  - name: Enemy
+    uniqueID: 1362514859
+    locked: 0
+  - name: Player
+    uniqueID: 3187745003
     locked: 0
