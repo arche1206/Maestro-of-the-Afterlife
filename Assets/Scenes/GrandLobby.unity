@@ -1800,7 +1800,7 @@ MonoBehaviour:
   - "\uC548\uB155 \uBE60\uB974\uAC8C \uC870\uC728\uC744 \uD558\uC790!"
   - "\u3147\u31471"
   - "\u3147\u31472"
-  useEvent: 1
+  useEvent: 0
   eventTitle: "\uACF5\uC5F0\uC2DC\uC791"
   eventText: "\uACF5\uC5F0\uC744 \uC2DC\uC791\uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C!"
 --- !u!70 &1167989326
