@@ -7,6 +7,8 @@ public class PlayerAttack : MonoBehaviour
 
     void Update()
     {
+        if (DialogueUI.Instance != null && DialogueUI.Instance.IsDialogueOpen)
+    return;
         if (Input.GetMouseButtonDown(0))
         {
             Shoot();

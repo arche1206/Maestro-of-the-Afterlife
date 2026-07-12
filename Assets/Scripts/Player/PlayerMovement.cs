@@ -13,12 +13,18 @@ public class PlayerMovement : MonoBehaviour
     }
 
     void Update()
+{
+    if (DialogueUI.Instance != null && DialogueUI.Instance.IsDialogueOpen)
     {
-        moveInput.x = Input.GetAxisRaw("Horizontal");
-        moveInput.y = Input.GetAxisRaw("Vertical");
-
-        moveInput = moveInput.normalized;
+        rb.velocity = Vector2.zero;
+        return;
     }
+
+    moveInput.x = Input.GetAxisRaw("Horizontal");
+    moveInput.y = Input.GetAxisRaw("Vertical");
+
+    moveInput.Normalize();
+}
 
     void FixedUpdate()
     {

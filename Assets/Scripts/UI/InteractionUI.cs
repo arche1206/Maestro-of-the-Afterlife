@@ -3,25 +3,22 @@ using UnityEngine;
 
 public class InteractionUI : MonoBehaviour
 {
-    public static InteractionUI Instance;
+    [SerializeField] private GameObject panel;
+    [SerializeField] private TextMeshProUGUI textUI;
 
-    [SerializeField] private GameObject interactionObject;
-    [SerializeField] private TextMeshProUGUI interactionText;
-
-    private void Awake()
+    private void Start()
     {
-        Instance = this;
-        interactionObject.SetActive(false);
+        panel.SetActive(false);
     }
 
     public void Show(string text)
     {
-        interactionText.text = text;
-        interactionObject.SetActive(true);
+        textUI.text = text;
+        panel.SetActive(true);
     }
 
     public void Hide()
     {
-        interactionObject.SetActive(false);
+        panel.SetActive(false);
     }
 }
