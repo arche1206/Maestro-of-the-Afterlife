@@ -5,13 +5,19 @@ public class PlayerAttack : MonoBehaviour
     public GameObject bulletPrefab;
     public Transform firePoint;
 
+    public float attackCooldown = 0.2f;
+
+    private float nextAttackTime;
+
     void Update()
     {
         if (DialogueUI.Instance != null && DialogueUI.Instance.IsDialogueOpen)
-    return;
-        if (Input.GetMouseButtonDown(0))
+            return;
+
+        if (Input.GetMouseButtonDown(0) && Time.time >= nextAttackTime)
         {
             Shoot();
+            nextAttackTime = Time.time + attackCooldown;
         }
     }
 

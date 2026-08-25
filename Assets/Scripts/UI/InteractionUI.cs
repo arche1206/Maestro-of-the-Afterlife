@@ -8,17 +8,26 @@ public class InteractionUI : MonoBehaviour
 
     private void Start()
     {
-        panel.SetActive(false);
+        if (panel != null)
+        {
+            panel.SetActive(false);
+        }
     }
 
     public void Show(string text)
     {
+        if (panel == null || textUI == null)
+            return;
+
         textUI.text = text;
         panel.SetActive(true);
     }
 
     public void Hide()
     {
+        if (panel == null)
+            return;
+
         panel.SetActive(false);
     }
 }

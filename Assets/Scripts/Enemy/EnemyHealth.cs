@@ -10,6 +10,13 @@ public class EnemyHealth : MonoBehaviour
 
         if (hp <= 0)
         {
+            StageManager stageManager = FindFirstObjectByType<StageManager>();
+
+            if (stageManager != null)
+            {
+                stageManager.EnemyDied();
+            }
+
             Destroy(gameObject);
         }
     }
