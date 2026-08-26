@@ -22,10 +22,5 @@ public class Bullet : MonoBehaviour
     other.GetComponent<EnemyHealth>().TakeDamage(1);
     Destroy(gameObject);
 }
-else if (other.CompareTag("Boss"))
-{
-    other.GetComponent<BossHealth>().TakeDamage(1);
-    Destroy(gameObject);
-}
 }
 }

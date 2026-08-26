@@ -4,6 +4,7 @@ public class CameraFollow : MonoBehaviour
 {
     public Transform target;
     public float smoothSpeed = 5f;
+    public BoxCollider2D mapBounds;
 
     void LateUpdate()
     {
@@ -15,10 +16,26 @@ public class CameraFollow : MonoBehaviour
             transform.position.z
         );
 
-        transform.position = Vector3.Lerp(
+        Vector3 smoothPosition = Vector3.Lerp(
             transform.position,
             targetPosition,
             smoothSpeed * Time.deltaTime
         );
+
+        if (mapBounds != null)
+        {
+            float cameraHalfHeight = GetComponent<Camera>().orthographicSize;
+            float cameraHalfWidth = cameraHalfHeight * GetComponent<Camera>().aspect;
+
+            float minX = mapBounds.bounds.min.x + cameraHalfWidth;
+            float maxX = mapBounds.bounds.max.x - cameraHalfWidth;
+            float minY = mapBounds.bounds.min.y + cameraHalfHeight;
+            float maxY = mapBounds.bounds.max.y - cameraHalfHeight;
+
+            smoothPosition.x = Mathf.Clamp(smoothPosition.x, minX, maxX);
+            smoothPosition.y = Mathf.Clamp(smoothPosition.y, minY, maxY);
+        }
+
+        transform.position = smoothPosition;
     }
 }

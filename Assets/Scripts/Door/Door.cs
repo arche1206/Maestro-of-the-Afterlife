@@ -8,6 +8,7 @@ public class Door : MonoBehaviour
 
     private bool playerInRange;
     private InteractionUI interactionUI;
+    private PlayerHealth playerHealth;
 
     private void Start()
     {
@@ -18,26 +19,42 @@ public class Door : MonoBehaviour
     {
         if (playerInRange && Input.GetKeyDown(KeyCode.F))
         {
+            if (playerHealth != null && GameManager.Instance != null)
+            {
+                GameManager.Instance.SetPlayerHP(playerHealth.hp);
+            }
+
             SceneManager.LoadScene(nextScene);
         }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
-{
-    if (!other.CompareTag("Player"))
-        return;
+    {
+        if (!other.CompareTag("Player"))
+            return;
 
-    Debug.Log("Enter");
+        Debug.Log("Enter");
 
-    playerInRange = true;
-    interactionUI.Show(interactionText);
-}
+        playerInRange = true;
+        playerHealth = other.GetComponent<PlayerHealth>();
+
+        if (interactionUI != null)
+        {
+            interactionUI.Show(interactionText);
+        }
+    }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (!other.CompareTag("Player")) return;
+        if (!other.CompareTag("Player"))
+            return;
 
         playerInRange = false;
-        interactionUI.Hide();
+        playerHealth = null;
+
+        if (interactionUI != null)
+        {
+            interactionUI.Hide();
+        }
     }
 }

@@ -1,87 +1,69 @@
 using UnityEngine;
-using TMPro;
-using System.Collections;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    public EnemySpawner spawner;
-
-    public GameObject bossPrefab;
-    public Transform bossSpawnPoint;
-
-    public float bossSpawnTime = 30f;
-
-    public GameObject bossWarning;
+    public int playerHP = 10;
+    public int playerMaxHP = 10;
 
     public GameObject gameOverPanel;
-    public GameObject gameClearPanel;
-
-    bool bossSpawned = false;
 
     void Awake()
     {
-        Instance = this;
-    }
-
-    void Update()
-    {
-        if (Time.timeScale == 0f)
+        if (Instance != null && Instance != this)
         {
-            if (Input.GetKeyDown(KeyCode.R))
-            {
-                Time.timeScale = 1f;
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-            }
-
+            Destroy(gameObject);
             return;
         }
 
-        if (bossSpawned) return;
-
-        bossSpawnTime -= Time.deltaTime;
-
-        if (bossSpawnTime <= 0)
-        {
-            bossSpawned = true;
-            StartCoroutine(BossSequence());
-        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
-    IEnumerator BossSequence()
+    public void SetPlayerHP(int hp)
     {
-        spawner.CancelInvoke();
+        playerHP = Mathf.Clamp(hp, 0, playerMaxHP);
+    }
 
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+    public int GetPlayerHP()
+    {
+        return playerHP;
+    }
 
-        foreach (GameObject enemy in enemies)
-        {
-            Destroy(enemy);
-        }
+    public void SetMaxHP(int maxHp)
+    {
+        playerMaxHP = maxHp;
 
-        bossWarning.SetActive(true);
+        if (playerHP > playerMaxHP)
+            playerHP = playerMaxHP;
+    }
 
-        yield return new WaitForSeconds(2f);
+    public void HealPlayer(int amount)
+    {
+        playerHP += amount;
 
-        bossWarning.SetActive(false);
-
-        Instantiate(
-            bossPrefab,
-            bossSpawnPoint.position,
-            Quaternion.identity);
+        if (playerHP > playerMaxHP)
+            playerHP = playerMaxHP;
     }
 
     public void GameOver()
     {
-        gameOverPanel.SetActive(true);
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+        }
+
         Time.timeScale = 0f;
     }
 
-    public void GameClear()
+    public void RestartGame()
     {
-        gameClearPanel.SetActive(true);
-        Time.timeScale = 0f;
+        Time.timeScale = 1f;
+
+        playerHP = playerMaxHP;
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
