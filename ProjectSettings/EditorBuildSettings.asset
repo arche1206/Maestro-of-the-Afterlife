@@ -17,4 +17,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TuningRoom.unity
     guid: 32700996a37efc04189585d66d80a407
+  - enabled: 1
+    path: Assets/Scenes/Stage2.unity
+    guid: 1de2e8d474149c14b93410f74589df06
   m_configObjects: {}

@@ -9,34 +9,39 @@ public class EnemySpawner : MonoBehaviour
     {
         [Range(0f, 1f)]
         public float spawnChance = 0.3f;
-
         public int spawnAmount = 1;
-
         public float interval = 2f;
     }
 
     public GameObject meleeEnemyPrefab;
     public GameObject rangedEnemyPrefab;
-
     public SpawnWave[] waves;
 
     public bool IsSpawnFinished { get; private set; }
 
     private StageManager stageManager;
 
-    void Start()
+    private void Start()
     {
+        IsSpawnFinished = false;
         stageManager = FindFirstObjectByType<StageManager>();
         StartCoroutine(SpawnWaves());
     }
 
-    IEnumerator SpawnWaves()
+    private IEnumerator SpawnWaves()
     {
-        IsSpawnFinished = false;
+        if (waves == null || waves.Length == 0)
+        {
+            IsSpawnFinished = true;
+            yield break;
+        }
 
         for (int i = 0; i < waves.Length; i++)
         {
             SpawnWave wave = waves[i];
+
+            if (wave == null)
+                continue;
 
             for (int j = 0; j < wave.spawnAmount; j++)
             {
@@ -52,7 +57,7 @@ public class EnemySpawner : MonoBehaviour
         IsSpawnFinished = true;
     }
 
-    void SpawnEnemy(float spawnChance)
+    private void SpawnEnemy(float spawnChance)
     {
         GameObject enemy;
 
@@ -65,17 +70,20 @@ public class EnemySpawner : MonoBehaviour
             enemy = meleeEnemyPrefab;
         }
 
-        if (enemy != null)
+        if (enemy == null)
+            return;
+
+        Vector2 spawnOffset = UnityEngine.Random.insideUnitCircle * 1.5f;
+
+        Vector3 spawnPosition =
+            transform.position +
+            new Vector3(spawnOffset.x, spawnOffset.y, 0f);
+
+        Instantiate(enemy, spawnPosition, Quaternion.identity);
+
+        if (stageManager != null)
         {
-            Vector2 spawnOffset = UnityEngine.Random.insideUnitCircle * 1.5f;
-            Vector3 spawnPosition = transform.position + new Vector3(spawnOffset.x, spawnOffset.y, 0f);
-
-            Instantiate(enemy, spawnPosition, Quaternion.identity);
-
-            if (stageManager != null)
-            {
-                stageManager.RegisterEnemy();
-            }
+            stageManager.RegisterEnemy();
         }
     }
 }

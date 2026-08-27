@@ -4,7 +4,6 @@ public class EnemyRangedAttack : MonoBehaviour
 {
     public GameObject bulletPrefab;
     public Transform firePoint;
-
     public float attackInterval = 2f;
 
     private Transform player;
@@ -12,7 +11,10 @@ public class EnemyRangedAttack : MonoBehaviour
 
     void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player").transform;
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+
+        if (playerObject != null)
+            player = playerObject.transform;
     }
 
     void Update()
@@ -41,7 +43,6 @@ public class EnemyRangedAttack : MonoBehaviour
     void ShootOne(Vector2 dir, float angle)
     {
         Quaternion rot = Quaternion.Euler(0, 0, angle);
-
         Vector2 newDir = rot * dir;
 
         GameObject bullet =
@@ -50,6 +51,9 @@ public class EnemyRangedAttack : MonoBehaviour
                 firePoint.position,
                 Quaternion.identity);
 
-        bullet.GetComponent<EnemyBullet>().SetDirection(newDir);
+        EnemyBullet enemyBullet = bullet.GetComponent<EnemyBullet>();
+
+        if (enemyBullet != null)
+            enemyBullet.SetDirection(newDir);
     }
 }

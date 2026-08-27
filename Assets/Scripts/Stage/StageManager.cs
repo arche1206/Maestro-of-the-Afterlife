@@ -4,31 +4,36 @@ public class StageManager : MonoBehaviour
 {
     public EnemySpawner[] spawners;
     public GameObject clearLight;
+    public GameObject stageExit;
 
-    private int aliveEnemyCount;
+    private int totalSpawnedEnemies;
+    private int totalDeadEnemies;
     private bool stageCompleted;
 
     public void RegisterEnemy()
     {
-        aliveEnemyCount++;
+        totalSpawnedEnemies++;
     }
 
     public void EnemyDied()
     {
-        aliveEnemyCount--;
+        totalDeadEnemies++;
 
-        if (aliveEnemyCount < 0)
-            aliveEnemyCount = 0;
+        if (totalDeadEnemies > totalSpawnedEnemies)
+            totalDeadEnemies = totalSpawnedEnemies;
 
         CheckStageComplete();
     }
 
-    void Update()
+    private void Update()
     {
+        if (stageCompleted)
+            return;
+
         CheckStageComplete();
     }
 
-    void CheckStageComplete()
+    public void CheckStageComplete()
     {
         if (stageCompleted)
             return;
@@ -36,20 +41,30 @@ public class StageManager : MonoBehaviour
         if (!AllSpawnersSpawnFinished())
             return;
 
-        if (aliveEnemyCount > 0)
+        if (totalSpawnedEnemies == 0)
+            return;
+
+        if (totalDeadEnemies < totalSpawnedEnemies)
+            return;
+
+        CompleteStage();
+    }
+
+    private void CompleteStage()
+    {
+        if (stageCompleted)
             return;
 
         stageCompleted = true;
 
         if (clearLight != null)
-        {
             clearLight.SetActive(true);
-        }
 
-        Debug.Log("=== 무대 완료 ===");
+        if (stageExit != null)
+            stageExit.SetActive(true);
     }
 
-    bool AllSpawnersSpawnFinished()
+    private bool AllSpawnersSpawnFinished()
     {
         if (spawners == null || spawners.Length == 0)
             return false;

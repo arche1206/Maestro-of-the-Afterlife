@@ -1,31 +1,55 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Text;
 
 public class Door : MonoBehaviour
 {
-    [SerializeField] private string nextScene;
-    [SerializeField] private string interactionText = "[F] 제1무대로 이동";
+    [System.Serializable]
+    public class DoorChoice
+    {
+        public KeyCode key = KeyCode.F;
+        public string sceneName;
+        public string displayName = "이동";
+    }
+
+    [SerializeField] private DoorChoice[] choices = new DoorChoice[1];
+    [SerializeField] private InteractionUI interactionUI;
 
     private bool playerInRange;
-    private InteractionUI interactionUI;
     private PlayerHealth playerHealth;
-
-    private void Start()
-    {
-        interactionUI = FindObjectOfType<InteractionUI>();
-    }
 
     private void Update()
     {
-        if (playerInRange && Input.GetKeyDown(KeyCode.F))
-        {
-            if (playerHealth != null && GameManager.Instance != null)
-            {
-                GameManager.Instance.SetPlayerHP(playerHealth.hp);
-            }
+        if (!playerInRange)
+            return;
 
-            SceneManager.LoadScene(nextScene);
+        if (choices == null)
+            return;
+
+        foreach (DoorChoice choice in choices)
+        {
+            if (choice == null)
+                continue;
+
+            if (Input.GetKeyDown(choice.key))
+            {
+                MoveToScene(choice.sceneName);
+                return;
+            }
         }
+    }
+
+    private void MoveToScene(string sceneName)
+    {
+        if (string.IsNullOrEmpty(sceneName))
+            return;
+
+        if (playerHealth != null && GameManager.Instance != null)
+        {
+            GameManager.Instance.SetPlayerHP(playerHealth.hp);
+        }
+
+        SceneManager.LoadScene(sceneName);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -33,15 +57,10 @@ public class Door : MonoBehaviour
         if (!other.CompareTag("Player"))
             return;
 
-        Debug.Log("Enter");
-
         playerInRange = true;
         playerHealth = other.GetComponent<PlayerHealth>();
 
-        if (interactionUI != null)
-        {
-            interactionUI.Show(interactionText);
-        }
+        ShowChoices();
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -55,6 +74,36 @@ public class Door : MonoBehaviour
         if (interactionUI != null)
         {
             interactionUI.Hide();
+        }
+    }
+
+    private void ShowChoices()
+    {
+        if (interactionUI == null || choices == null)
+            return;
+
+        StringBuilder text = new StringBuilder();
+
+        foreach (DoorChoice choice in choices)
+        {
+            if (choice == null)
+                continue;
+
+            if (string.IsNullOrEmpty(choice.sceneName))
+                continue;
+
+            if (text.Length > 0)
+                text.Append("    ");
+
+            text.Append("[");
+            text.Append(choice.key);
+            text.Append("] ");
+            text.Append(choice.displayName);
+        }
+
+        if (text.Length > 0)
+        {
+            interactionUI.Show(text.ToString());
         }
     }
 }
