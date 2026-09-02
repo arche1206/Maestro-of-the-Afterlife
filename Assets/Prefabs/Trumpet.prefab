@@ -48,7 +48,7 @@ GameObject:
   - component: {fileID: 2452256038647989178}
   - component: {fileID: 2610613926479361850}
   m_Layer: 0
-  m_Name: Enemy_Ranged
+  m_Name: Trumpet
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -64,7 +64,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -8.33, y: 3.76, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
+  m_LocalScale: {x: 0.18, y: 0.18, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 66472639423045601}
@@ -111,8 +111,8 @@ SpriteRenderer:
   m_SortingLayerID: 1362514859
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.04513645, g: 0, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 4aa876cb43fee5744b93b3a45a6c8c4f, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
