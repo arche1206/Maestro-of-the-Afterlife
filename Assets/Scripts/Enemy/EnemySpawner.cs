@@ -5,16 +5,19 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     [Serializable]
-    public class SpawnWave
+    public class SpawnEnemyData
     {
-        [Range(0f, 1f)]
-        public float spawnChance = 0.3f;
+        public GameObject enemyPrefab;
         public int spawnAmount = 1;
-        public float interval = 2f;
     }
 
-    public GameObject meleeEnemyPrefab;
-    public GameObject rangedEnemyPrefab;
+    [Serializable]
+    public class SpawnWave
+    {
+        public float interval = 2f;
+        public SpawnEnemyData[] enemies;
+    }
+
     public SpawnWave[] waves;
 
     public bool IsSpawnFinished { get; private set; }
@@ -43,9 +46,20 @@ public class EnemySpawner : MonoBehaviour
             if (wave == null)
                 continue;
 
-            for (int j = 0; j < wave.spawnAmount; j++)
+            if (wave.enemies != null)
             {
-                SpawnEnemy(wave.spawnChance);
+                for (int j = 0; j < wave.enemies.Length; j++)
+                {
+                    SpawnEnemyData enemyData = wave.enemies[j];
+
+                    if (enemyData == null || enemyData.enemyPrefab == null)
+                        continue;
+
+                    for (int k = 0; k < enemyData.spawnAmount; k++)
+                    {
+                        SpawnEnemy(enemyData.enemyPrefab);
+                    }
+                }
             }
 
             if (i < waves.Length - 1)
@@ -57,29 +71,15 @@ public class EnemySpawner : MonoBehaviour
         IsSpawnFinished = true;
     }
 
-    private void SpawnEnemy(float spawnChance)
+    private void SpawnEnemy(GameObject enemyPrefab)
     {
-        GameObject enemy;
-
-        if (UnityEngine.Random.value < spawnChance)
-        {
-            enemy = rangedEnemyPrefab;
-        }
-        else
-        {
-            enemy = meleeEnemyPrefab;
-        }
-
-        if (enemy == null)
-            return;
-
         Vector2 spawnOffset = UnityEngine.Random.insideUnitCircle * 1.5f;
 
         Vector3 spawnPosition =
             transform.position +
             new Vector3(spawnOffset.x, spawnOffset.y, 0f);
 
-        Instantiate(enemy, spawnPosition, Quaternion.identity);
+        Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
 
         if (stageManager != null)
         {

@@ -45,8 +45,9 @@ GameObject:
   - component: {fileID: 1145512444466431642}
   - component: {fileID: 4990458560269870970}
   - component: {fileID: 235833177703608835}
-  - component: {fileID: 2452256038647989178}
   - component: {fileID: 2610613926479361850}
+  - component: {fileID: 990503536984605804}
+  - component: {fileID: -8586940080158982213}
   m_Layer: 0
   m_Name: Trumpet
   m_TagString: Enemy
@@ -64,7 +65,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -8.33, y: 3.76, z: 0}
-  m_LocalScale: {x: 0.18, y: 0.18, z: 1}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 66472639423045601}
@@ -196,7 +197,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9c07fa34b64ac744930d0ed363a0181, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hp: 3
+  hp: 4
 --- !u!114 &235833177703608835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,21 +211,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 1
---- !u!114 &2452256038647989178
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8200874712921353940}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ed5df225074d0f48a98713d935911d7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 2135867596495414282, guid: 6141fc84b8beb6840bc4d20908e6a55a, type: 3}
-  firePoint: {fileID: 66472639423045601}
-  attackInterval: 2
 --- !u!114 &2610613926479361850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,5 +223,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87ca5789c94cc644dac8af534653de1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 2
-  stopDistance: 7
+  speed: 1.5
+  stopDistance: 9
+--- !u!114 &990503536984605804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8200874712921353940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b5cdd3ba2de204397cd69c91899a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  directionType: 1
+  reverseFlip: 0
+  maxRotation: 15
+--- !u!114 &-8586940080158982213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8200874712921353940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 750715604b100bc44a83c034b0a04fd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletPrefab: {fileID: 3906037232007687160, guid: fdaca0af5efd4ea44ad099dc60a56f5d, type: 3}
+  firePoint: {fileID: 66472639423045601}
+  attackInterval: 2

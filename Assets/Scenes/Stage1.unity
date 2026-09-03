@@ -953,6 +953,10 @@ PrefabInstance:
       propertyPath: waves.Array.data[1].spawnChance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
+      propertyPath: waves.Array.data[0].enemies.Array.size
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 9018483109399290400, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7

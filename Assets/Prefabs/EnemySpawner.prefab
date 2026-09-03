@@ -97,7 +97,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ab49727ca864314abcba4316fc04f93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  meleeEnemyPrefab: {fileID: 8200874712921353940, guid: efe63bf02d1f7dd4dbd8e8f19b0a9b08, type: 3}
-  rangedEnemyPrefab: {fileID: 8200874712921353940, guid: 47ac934eb2c7e7f4191295ca90ae57e1, type: 3}
-  spawnInterval: 3
-  rangedSpawnChance: 0.3
+  waves:
+  - interval: 10
+    enemies:
+    - enemyPrefab: {fileID: 8200874712921353940, guid: 333ee0839cb24d0438152e1c15c08512, type: 3}
+      spawnAmount: 1
+    - enemyPrefab: {fileID: 8200874712921353940, guid: 47ac934eb2c7e7f4191295ca90ae57e1, type: 3}
+      spawnAmount: 1
+    - enemyPrefab: {fileID: 8200874712921353940, guid: efe63bf02d1f7dd4dbd8e8f19b0a9b08, type: 3}
+      spawnAmount: 1
+  - interval: 5
+    enemies:
+    - enemyPrefab: {fileID: 8200874712921353940, guid: 333ee0839cb24d0438152e1c15c08512, type: 3}
+      spawnAmount: 1
+    - enemyPrefab: {fileID: 8200874712921353940, guid: efe63bf02d1f7dd4dbd8e8f19b0a9b08, type: 3}
+      spawnAmount: 1
+    - enemyPrefab: {fileID: 8200874712921353940, guid: 47ac934eb2c7e7f4191295ca90ae57e1, type: 3}
+      spawnAmount: 0
