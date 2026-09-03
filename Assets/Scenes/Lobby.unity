@@ -2663,10 +2663,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2039495189008385294, guid: 9b879e2ecb7a6ba43ad6d8c94963e67f, type: 3}
-      propertyPath: m_Value
-      value: 6.05
-      objectReference: {fileID: 0}
     - target: {fileID: 5631521739630459040, guid: 9b879e2ecb7a6ba43ad6d8c94963e67f, type: 3}
       propertyPath: m_Name
       value: PlayerHUD
