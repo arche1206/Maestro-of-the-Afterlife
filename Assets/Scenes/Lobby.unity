@@ -2688,25 +2688,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 609241842381178384, guid: 62d848410b0f18844848cdecb117cd8c, type: 3}
-      propertyPath: attackCooldown
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2040486109187266834, guid: 62d848410b0f18844848cdecb117cd8c, type: 3}
-      propertyPath: hp
-      value: 10
-      objectReference: {fileID: 0}
     - target: {fileID: 2040486109187266834, guid: 62d848410b0f18844848cdecb117cd8c, type: 3}
       propertyPath: hpBar
       value: 
       objectReference: {fileID: 408681729}
-    - target: {fileID: 7860424482587353293, guid: 62d848410b0f18844848cdecb117cd8c, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 7860424482587353293, guid: 62d848410b0f18844848cdecb117cd8c, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.35
+    - target: {fileID: 6323519359868155445, guid: 62d848410b0f18844848cdecb117cd8c, type: 3}
+      propertyPath: moveSpeed
+      value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 7860424482587353293, guid: 62d848410b0f18844848cdecb117cd8c, type: 3}
       propertyPath: m_LocalPosition.x

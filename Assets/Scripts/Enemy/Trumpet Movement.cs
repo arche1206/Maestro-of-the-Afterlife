@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyRangedMovement : MonoBehaviour
+public class TrumpetMovement : MonoBehaviour
 {
     public float speed = 3f;
     public float stopDistance = 5f;

@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3062019164170786574
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2970146930389635518}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2970146930389635518
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3062019164170786574}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.23, y: -0.86, z: 0}
+  m_LocalScale: {x: 5.5555553, y: 5.5555553, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3450800642621617950}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8200874712921353940
 GameObject:
   m_ObjectHideFlags: 0
@@ -12,10 +43,11 @@ GameObject:
   - component: {fileID: 3819645494774979757}
   - component: {fileID: 2417622319093040088}
   - component: {fileID: 1145512444466431642}
-  - component: {fileID: 794877581411052617}
   - component: {fileID: 4990458560269870970}
   - component: {fileID: 235833177703608835}
   - component: {fileID: 4084425317596083925}
+  - component: {fileID: 6854940092342174878}
+  - component: {fileID: -8450844823526486120}
   m_Layer: 0
   m_Name: Violin
   m_TagString: Enemy
@@ -35,7 +67,8 @@ Transform:
   m_LocalPosition: {x: -8.33, y: 3.76, z: 0}
   m_LocalScale: {x: 0.18, y: 0.18, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2970146930389635518}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3819645494774979757
@@ -152,19 +185,6 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.5
---- !u!114 &794877581411052617
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8200874712921353940}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 224190b35b9cee94e81c1ba929565207, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 3
 --- !u!114 &4990458560269870970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206,3 +226,33 @@ MonoBehaviour:
   directionType: 0
   reverseFlip: 1
   maxRotation: 15
+--- !u!114 &6854940092342174878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8200874712921353940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e43127a21655758499ba23da02b3daa8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 2
+  stopDistance: 4
+--- !u!114 &-8450844823526486120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8200874712921353940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b012cb14b3142cc48ad845cea7831df7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletPrefab: {fileID: 2135867596495414282, guid: bb42ce48d004a5749bf06d0300e6169a, type: 3}
+  firePoint: {fileID: 2970146930389635518}
+  attackInterval: 4
+  spreadAngle: 15
