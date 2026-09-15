@@ -5,21 +5,30 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/Test.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
     path: Assets/Scenes/Lobby.unity
     guid: 7943166a9388a8f4598ebd3f9b6a9305
   - enabled: 1
+    path: Assets/Scenes/TuningRoom.unity
+    guid: fb72e8151114f594db869192e3cf9f41
+  - enabled: 1
     path: Assets/Scenes/Stage1.unity
     guid: 37e591b99c19cd644b1ac8f0c854f23e
   - enabled: 1
-    path: Assets/Scenes/TuningRoom.unity
-    guid: 32700996a37efc04189585d66d80a407
-  - enabled: 1
     path: Assets/Scenes/Stage2.unity
-    guid: 1de2e8d474149c14b93410f74589df06
+    guid: 5cd31b2de939f0a4295ea7c6c7ffa37b
+  - enabled: 1
+    path: Assets/Scenes/Stage3.unity
+    guid: 86b83f005693fdd41bb6a8692d6d6cdc
+  - enabled: 1
+    path: Assets/Scenes/Stage4.unity
+    guid: af08dc7c79839c247a11f27dada32ede
+  - enabled: 1
+    path: Assets/Scenes/Stage5.unity
+    guid: 98aeab3f4c0e7de4798260a882ed673e
+  - enabled: 1
+    path: Assets/Scenes/Final Stage.unity
+    guid: 63ac2e6783eeae74e848c2e3bfbe92b2
   - enabled: 1
     path: Assets/Scenes/Test_Newerver.unity
     guid: 2f6f499d44ec6b041948687832dd823f

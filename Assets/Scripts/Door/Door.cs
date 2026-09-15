@@ -40,17 +40,22 @@ public class Door : MonoBehaviour
     }
 
     private void MoveToScene(string sceneName)
+{
+    if (string.IsNullOrEmpty(sceneName))
+        return;
+
+    if (playerHealth != null && GameManager.Instance != null)
     {
-        if (string.IsNullOrEmpty(sceneName))
-            return;
+        Debug.Log("Door 이동 전 Player HP : " + playerHealth.hp);
+        Debug.Log("Door 이동 전 GameManager HP : " + GameManager.Instance.GetPlayerHP());
 
-        if (playerHealth != null && GameManager.Instance != null)
-        {
-            GameManager.Instance.SetPlayerHP(playerHealth.hp);
-        }
+        GameManager.Instance.SetPlayerHP(playerHealth.hp);
 
-        SceneManager.LoadScene(sceneName);
+        Debug.Log("Door 저장 후 GameManager HP : " + GameManager.Instance.GetPlayerHP());
     }
+
+    SceneManager.LoadScene(sceneName);
+}
 
     private void OnTriggerEnter2D(Collider2D other)
     {

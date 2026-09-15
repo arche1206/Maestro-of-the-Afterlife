@@ -11,12 +11,12 @@ GameObject:
   - component: {fileID: 3450800642621617950}
   - component: {fileID: 3819645494774979757}
   - component: {fileID: 2417622319093040088}
-  - component: {fileID: 1145512444466431642}
   - component: {fileID: 7343630219698507325}
   - component: {fileID: 3533009039520770501}
   - component: {fileID: 4990458560269870970}
   - component: {fileID: 235833177703608835}
   - component: {fileID: 1383048672833998387}
+  - component: {fileID: 3729396821080093204}
   m_Layer: 0
   m_Name: Drum
   m_TagString: Enemy
@@ -118,41 +118,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!58 &1145512444466431642
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8200874712921353940}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.5
 --- !u!114 &7343630219698507325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,8 +135,8 @@ MonoBehaviour:
   attackCooldown: 3
   firstAttackDelay: 0.5
   secondAttackDelay: 0.8
-  firstAttackScale: 1
-  secondAttackScale: 1.3
+  firstAttackScale: 1.2
+  secondAttackScale: 1.6
   effectDuration: 0.8
 --- !u!114 &3533009039520770501
 MonoBehaviour:
@@ -186,7 +151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 1.5
-  stopDistance: 3
+  stopDistance: 2.1
 --- !u!114 &4990458560269870970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228,3 +193,48 @@ MonoBehaviour:
   directionType: 0
   reverseFlip: 1
   maxRotation: 15
+--- !u!61 &3729396821080093204
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8200874712921353940}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: -0.8}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 7.92, y: 7.92}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 7, y: 6}
+  m_EdgeRadius: 0

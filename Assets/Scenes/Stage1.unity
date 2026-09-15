@@ -539,7 +539,7 @@ GameObject:
   - component: {fileID: 357664469}
   - component: {fileID: 357664470}
   m_Layer: 0
-  m_Name: Stage01
+  m_Name: Stage 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -950,8 +950,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
+      propertyPath: waves.Array.data[0].enemies.Array.data[2].spawnAmount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
       propertyPath: waves.Array.data[1].enemies.Array.data[0].spawnAmount
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
+      propertyPath: waves.Array.data[1].enemies.Array.data[1].spawnAmount
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9018483109399290400, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1036,11 +1044,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
       propertyPath: waves.Array.data[0].enemies.Array.data[0].spawnAmount
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
+      propertyPath: waves.Array.data[0].enemies.Array.data[1].spawnAmount
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
       propertyPath: waves.Array.data[0].enemies.Array.data[2].spawnAmount
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
+      propertyPath: waves.Array.data[1].enemies.Array.data[0].spawnAmount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
+      propertyPath: waves.Array.data[1].enemies.Array.data[1].spawnAmount
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9018483109399290400, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1599,7 +1619,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
       propertyPath: waves.Array.size
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
       propertyPath: waves.Array.data[0].interval
@@ -1704,7 +1724,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
       propertyPath: waves.Array.size
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6443389255473686156, guid: 0a4dd49506f572041af6459ca384e79f, type: 3}
       propertyPath: waves.Array.data[0].interval
@@ -1814,7 +1834,7 @@ Transform:
   m_GameObject: {fileID: 1812781430}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 4.03, z: 0}
+  m_LocalPosition: {x: 0, y: 4.58, z: 0}
   m_LocalScale: {x: 21, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

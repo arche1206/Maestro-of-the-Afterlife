@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 4619336236505204225}
   - component: {fileID: 1036142534832843735}
   - component: {fileID: 6092968060244446517}
-  - component: {fileID: 4340744858682492144}
   - component: {fileID: -3994692130315488288}
+  - component: {fileID: 1727477921473058015}
   m_Layer: 0
   m_Name: ViolinBullet
   m_TagString: Bullet
@@ -114,8 +114,23 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!58 &4340744858682492144
-CircleCollider2D:
+--- !u!114 &-3994692130315488288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2135867596495414282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb953b51a8957a74494bed0b5bc6bb0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 5
+  damage: 1
+  lifeTime: 5
+--- !u!61 &1727477921473058015
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -146,21 +161,16 @@ CircleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.001191934, y: 0}
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0.24, y: 0.5, z: 0.41, w: 0.26}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.41, y: 0.24}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   serializedVersion: 2
-  m_Radius: 0.10119194
---- !u!114 &-3994692130315488288
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2135867596495414282}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb953b51a8957a74494bed0b5bc6bb0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 5
-  damage: 1
-  lifeTime: 5
+  m_Size: {x: 0.35, y: 0.24}
+  m_EdgeRadius: 0

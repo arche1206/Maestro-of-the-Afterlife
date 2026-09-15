@@ -15,12 +15,28 @@ public class Bullet : MonoBehaviour
     {
         transform.position += (Vector3)(direction * speed * Time.deltaTime);
     }
+
     private void OnTriggerEnter2D(Collider2D other)
-{
-    if (other.CompareTag("Enemy"))
-{
-    other.GetComponent<EnemyHealth>().TakeDamage(1);
-    Destroy(gameObject);
-}
-}
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
+
+            if (enemyHealth != null)
+            {
+                enemyHealth.TakeDamage(1);
+            }
+
+            Destroy(gameObject);
+            return;
+        }
+
+        ScoreFragmentHealth scoreFragment = other.GetComponent<ScoreFragmentHealth>();
+
+        if (scoreFragment != null)
+        {
+            scoreFragment.TakeDamage(1);
+            Destroy(gameObject);
+        }
+    }
 }

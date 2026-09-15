@@ -46,7 +46,6 @@ GameObject:
   - component: {fileID: 4990458560269870970}
   - component: {fileID: 235833177703608835}
   - component: {fileID: 2452256038647989178}
-  - component: {fileID: 2610613926479361850}
   m_Layer: 0
   m_Name: Harp
   m_TagString: Enemy
@@ -111,7 +110,7 @@ SpriteRenderer:
   m_SortingLayerID: 1362514859
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 7ba1e49acb5a87d40b79cdcde447bc54, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8d9148a1c9f9d4549968286a17cae187, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -225,17 +224,3 @@ MonoBehaviour:
   bulletPrefab: {fileID: 2135867596495414282, guid: 6141fc84b8beb6840bc4d20908e6a55a, type: 3}
   firePoint: {fileID: 66472639423045601}
   attackInterval: 2
---- !u!114 &2610613926479361850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8200874712921353940}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87ca5789c94cc644dac8af534653de1c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 2
-  stopDistance: 7
