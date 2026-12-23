@@ -5,11 +5,16 @@ public class ScoreFragmentHealth : MonoBehaviour
     public int maxHP = 10;
     public int hp = 10;
 
+    [SerializeField] private float healthBarHeight = 0.8f;
+
     private bool destroyed = false;
+    private HealthBar healthBar;
 
     void Start()
     {
         hp = maxHP;
+
+        healthBar = HealthBar.Create(transform, healthBarHeight);
     }
 
     public void TakeDamage(int damage)
@@ -18,6 +23,9 @@ public class ScoreFragmentHealth : MonoBehaviour
             return;
 
         hp -= damage;
+
+        if (healthBar != null)
+            healthBar.SetRatio((float)hp / maxHP);
 
         if (hp <= 0)
         {

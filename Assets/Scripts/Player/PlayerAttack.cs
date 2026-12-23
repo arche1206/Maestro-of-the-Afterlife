@@ -12,26 +12,26 @@ public class PlayerAttack : MonoBehaviour
     public float shotgunAngle = 15f;
 
     private float nextAttackTime;
+    private float nextShotgunTime;
 
     void Update()
     {
         if (DialogueUI.Instance != null && DialogueUI.Instance.IsDialogueOpen)
             return;
 
-        if (Time.time < nextAttackTime)
-            return;
-
-        if (Input.GetMouseButtonDown(0))
+        // 일반 공격과 샷건은 쿨타임이 따로 돈다.
+        if (Input.GetMouseButtonDown(0) && Time.time >= nextAttackTime)
         {
             Shoot(0f);
             nextAttackTime = Time.time + attackCooldown;
         }
-        else if (Input.GetMouseButtonDown(1))
+
+        if (Input.GetMouseButtonDown(1) && Time.time >= nextShotgunTime)
         {
             Shoot(0f);
             Shoot(shotgunAngle);
             Shoot(-shotgunAngle);
-            nextAttackTime = Time.time + shotgunCooldown;
+            nextShotgunTime = Time.time + shotgunCooldown;
         }
     }
 

@@ -11,10 +11,20 @@ public class PlayerHealth : MonoBehaviour
     public TextMeshProUGUI hpText;
     public Slider hpBar;
 
+    [Header("Hit Effect")]
+    public float invincibleTime = 0.5f;
+    public float blinkInterval = 0.08f;
+
     private bool invincible = false;
+
+    private SpriteRenderer spriteRenderer;
+    private HitVignette hitVignette;
 
     void Start()
     {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        hitVignette = HitVignette.Create();
+
         if (GameManager.Instance != null)
         {
             maxHp = GameManager.Instance.playerMaxHP;
@@ -56,6 +66,8 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
 
+        hitVignette.Flash();
+
         StartCoroutine(InvincibleCoroutine());
     }
 
@@ -76,7 +88,29 @@ public class PlayerHealth : MonoBehaviour
     IEnumerator InvincibleCoroutine()
     {
         invincible = true;
-        yield return new WaitForSeconds(0.5f);
+
+        float endTime = Time.time + invincibleTime;
+
+        while (Time.time < endTime)
+        {
+            // blinkInterval마다 반투명한 모습과 원래 모습을 번갈아 보여 준다.
+            bool faded = Mathf.FloorToInt((endTime - Time.time) / blinkInterval) % 2 == 0;
+
+            SetAlpha(faded ? 0.4f : 1f);
+
+            yield return null;
+        }
+
+        SetAlpha(1f);
+
         invincible = false;
+    }
+
+    void SetAlpha(float alpha)
+    {
+        Color color = spriteRenderer.color;
+        color.a = alpha;
+
+        spriteRenderer.color = color;
     }
 }
