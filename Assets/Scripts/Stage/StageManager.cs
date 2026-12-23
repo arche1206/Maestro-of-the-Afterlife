@@ -58,7 +58,13 @@ public class StageManager : MonoBehaviour
         stageCompleted = true;
 
         if (clearLight != null)
+        {
+            // 배경과 레이어, 순서, 위치가 모두 같아서 그대로 켜면 가끔 배경 뒤에 그려져 안 보인다.
+            if (clearLight.TryGetComponent(out SpriteRenderer lightRenderer))
+                lightRenderer.sortingOrder = 1;
+
             clearLight.SetActive(true);
+        }
 
         if (stageExit != null)
             stageExit.SetActive(true);
