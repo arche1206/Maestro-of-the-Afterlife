@@ -1,7 +1,6 @@
 using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 // 1스테이지에 들어간 순간부터 최종 보스를 잡을 때까지의 시간을 잰다.
 // PlayerHUD 프리팹에 붙어 있어서 HUD가 있는 모든 씬에서 동작한다.
@@ -11,7 +10,6 @@ public class StageTimer : MonoBehaviour
 
     [Header("Scene")]
     [SerializeField] private string startScene = "Stage1";
-    [SerializeField] private string lobbyScene = "Lobby";
 
     // 이 씬들에서는 타이머가 보이지 않고 시간도 흐르지 않는다.
     [SerializeField] private string[] hiddenScenes = { "Lobby", "TuningRoom" };
@@ -51,7 +49,7 @@ public class StageTimer : MonoBehaviour
         if (cleared)
         {
             if (Input.GetKeyDown(KeyCode.F))
-                ReturnToLobby();
+                GameManager.ReturnToLobby();
 
             return;
         }
@@ -66,8 +64,8 @@ public class StageTimer : MonoBehaviour
     // 최종 보스가 쓰러졌을 때 BossHealth에서 호출한다.
     public void FinishRun()
     {
-        // 재시작 등으로 씬이 내려가는 중에 불린 거라면 클리어가 아니다.
-        if (cleared || !gameObject.scene.isLoaded)
+        // 게임 오버로 이미 멈췄거나, 씬이 내려가는 중에 불린 거라면 클리어가 아니다.
+        if (cleared || Time.timeScale == 0f || !gameObject.scene.isLoaded)
             return;
 
         cleared = true;
@@ -81,16 +79,6 @@ public class StageTimer : MonoBehaviour
         GetComponent<Canvas>().sortingOrder = 100;
 
         Time.timeScale = 0f;
-    }
-
-    void ReturnToLobby()
-    {
-        Time.timeScale = 1f;
-
-        if (GameManager.Instance != null)
-            GameManager.Instance.SetPlayerHP(GameManager.Instance.playerMaxHP);
-
-        SceneManager.LoadScene(lobbyScene);
     }
 
     // 분:초.1/100초

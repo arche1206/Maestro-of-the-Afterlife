@@ -146,6 +146,8 @@ MonoBehaviour:
   bulletPrefab: {fileID: 2135867596495414282, guid: 962988f6514967341966f85e6f39bb02, type: 3}
   firePoint: {fileID: 2991851774179122237}
   attackCooldown: 0.25
+  shotgunCooldown: 2
+  shotgunAngle: 20
 --- !u!114 &6323519359868155445
 MonoBehaviour:
   m_ObjectHideFlags: 0

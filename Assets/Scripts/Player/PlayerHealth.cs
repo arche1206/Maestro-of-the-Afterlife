@@ -47,9 +47,9 @@ public class PlayerHealth : MonoBehaviour
 
         if (hp <= 0)
         {
-            if (GameManager.Instance != null)
+            if (GameOverUI.Instance != null)
             {
-                GameManager.Instance.GameOver();
+                GameOverUI.Instance.Show();
             }
 
             Destroy(gameObject);

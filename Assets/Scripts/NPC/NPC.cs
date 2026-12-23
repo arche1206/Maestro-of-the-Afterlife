@@ -51,19 +51,28 @@ public class NPC : MonoBehaviour
         if (!other.CompareTag("Player"))
             return;
 
+        // 대사가 비어 있으면 말을 걸 수 없는 NPC로 본다.
+        if (!HasDialogue())
+            return;
+
         playerInRange = true;
         interactionUI.Show(interactionText);
     }
 
     void OnTriggerExit2D(Collider2D other)
     {
-        if (!other.CompareTag("Player"))
+        if (!other.CompareTag("Player") || !playerInRange)
             return;
 
         playerInRange = false;
 
         interactionUI.Hide();
         DialogueUI.Instance.Hide();
+    }
+
+    bool HasDialogue()
+    {
+        return dialogue != null && dialogue.Length > 0 && !string.IsNullOrEmpty(dialogue[0]);
     }
 
     void HandleDialogueFinished()

@@ -8,8 +8,6 @@ public class GameManager : MonoBehaviour
     public int playerHP = 10;
     public int playerMaxHP = 10;
 
-    public GameObject gameOverPanel;
-
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -48,14 +46,16 @@ public class GameManager : MonoBehaviour
             playerHP = playerMaxHP;
     }
 
-    public void GameOver()
+    // 게임 오버나 클리어 화면에서 로비로 돌아갈 때 쓴다.
+    // 스테이지 씬을 바로 실행하면 GameManager가 없어서 static으로 둔다.
+    public static void ReturnToLobby()
     {
-        if (gameOverPanel != null)
-        {
-            gameOverPanel.SetActive(true);
-        }
+        Time.timeScale = 1f;
 
-        Time.timeScale = 0f;
+        if (Instance != null)
+            Instance.playerHP = Instance.playerMaxHP;
+
+        SceneManager.LoadScene("Lobby");
     }
 
     public void RestartGame()

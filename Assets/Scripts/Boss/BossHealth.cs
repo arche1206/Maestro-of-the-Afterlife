@@ -83,7 +83,7 @@ public class BossHealth : MonoBehaviour
 
         Debug.Log("악보 완성! 플레이어 게임오버!");
 
-        if (GameManager.Instance != null)
-            GameManager.Instance.GameOver();
+        if (GameOverUI.Instance != null)
+            GameOverUI.Instance.Show();
     }
 }
