@@ -29,7 +29,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Final Stage.unity
     guid: 63ac2e6783eeae74e848c2e3bfbe92b2
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Test_Newerver.unity
     guid: 2f6f499d44ec6b041948687832dd823f
   m_configObjects: {}
