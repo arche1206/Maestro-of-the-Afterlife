@@ -71,6 +71,9 @@ public class BossHealth : MonoBehaviour
 
         Debug.Log("최종 보스 처치!");
 
+        if (StageTimer.Instance != null)
+            StageTimer.Instance.FinishRun();
+
         Destroy(gameObject);
     }
 
