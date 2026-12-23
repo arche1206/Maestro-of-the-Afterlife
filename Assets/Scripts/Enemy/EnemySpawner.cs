@@ -28,7 +28,36 @@ public class EnemySpawner : MonoBehaviour
     {
         IsSpawnFinished = false;
         stageManager = FindFirstObjectByType<StageManager>();
+
+        if (stageManager != null)
+        {
+            stageManager.AddPlannedEnemies(CountEnemies());
+        }
+
         StartCoroutine(SpawnWaves());
+    }
+
+    // 모든 웨이브를 합쳐서 이 스포너에서 나올 몬스터 수
+    private int CountEnemies()
+    {
+        int count = 0;
+
+        if (waves == null)
+            return count;
+
+        foreach (SpawnWave wave in waves)
+        {
+            if (wave == null || wave.enemies == null)
+                continue;
+
+            foreach (SpawnEnemyData enemyData in wave.enemies)
+            {
+                if (enemyData != null && enemyData.enemyPrefab != null)
+                    count += enemyData.spawnAmount;
+            }
+        }
+
+        return count;
     }
 
     private IEnumerator SpawnWaves()

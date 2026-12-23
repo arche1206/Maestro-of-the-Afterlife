@@ -10,6 +10,7 @@ public class StageTimer : MonoBehaviour
 
     [Header("Scene")]
     [SerializeField] private string startScene = "Stage1";
+    [SerializeField] private string lobbyScene = "Lobby";
 
     // 이 씬들에서는 타이머가 보이지 않고 시간도 흐르지 않는다.
     [SerializeField] private string[] hiddenScenes = { "Lobby", "TuningRoom" };
@@ -42,13 +43,19 @@ public class StageTimer : MonoBehaviour
         timerText.text = FormatTime(elapsed);
         timerText.gameObject.SetActive(counting);
         clearPanel.SetActive(false);
+
+        if (sceneName == lobbyScene)
+            RankingUI.ShowInLobby();
     }
 
     void Update()
     {
         if (cleared)
         {
-            if (Input.GetKeyDown(KeyCode.F))
+            // 랭킹에 이름을 적는 동안에는 F가 글자로 들어가야 해서 로비로 가지 않는다.
+            bool typingName = RankingUI.Instance != null && RankingUI.Instance.IsBusy;
+
+            if (Input.GetKeyDown(KeyCode.F) && !typingName)
                 GameManager.ReturnToLobby();
 
             return;
@@ -72,21 +79,28 @@ public class StageTimer : MonoBehaviour
 
         timerText.gameObject.SetActive(false);
 
+        int clearTime = (int)(elapsed * 100);
+
         clearPanel.SetActive(true);
-        clearTimeText.text = "클리어 시간  " + FormatTime(elapsed);
+        clearTimeText.text = "클리어 시간  " + FormatTime(clearTime);
 
         // 보스 체력바는 다른 캔버스에 있어서, 클리어 화면이 그 위에 오도록 올린다.
         GetComponent<Canvas>().sortingOrder = 100;
 
         Time.timeScale = 0f;
+
+        RankingUI.ShowInClear(clearTime);
     }
 
-    // 분:초.1/100초
     static string FormatTime(double time)
     {
-        int total = (int)(time * 100);
+        return FormatTime((int)(time * 100));
+    }
 
-        return TwoDigits(total / 6000) + ":" + TwoDigits(total / 100 % 60) + "." + TwoDigits(total % 100);
+    // 1/100초 단위의 시간을 분:초.1/100초로 바꾼다. 랭킹에서도 쓴다.
+    public static string FormatTime(int time)
+    {
+        return TwoDigits(time / 6000) + ":" + TwoDigits(time / 100 % 60) + "." + TwoDigits(time % 100);
     }
 
     // 폰트의 숫자 폭이 제각각이라, 폭을 고정하지 않으면 시간이 흐를 때 글자가 좌우로 흔들린다.

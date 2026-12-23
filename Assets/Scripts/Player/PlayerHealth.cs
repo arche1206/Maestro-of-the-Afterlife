@@ -17,6 +17,8 @@ public class PlayerHealth : MonoBehaviour
 
     private bool invincible = false;
 
+    private int baseMaxHp;
+
     private SpriteRenderer spriteRenderer;
     private HitVignette hitVignette;
 
@@ -27,12 +29,31 @@ public class PlayerHealth : MonoBehaviour
 
         if (GameManager.Instance != null)
         {
-            maxHp = GameManager.Instance.playerMaxHP;
+            baseMaxHp = GameManager.Instance.playerMaxHP;
+            maxHp = PlayerAbilities.Current.GetMaxHp(baseMaxHp);
             hp = GameManager.Instance.GetPlayerHP();
         }
         else
         {
+            baseMaxHp = maxHp;
+            maxHp = PlayerAbilities.Current.GetMaxHp(baseMaxHp);
             hp = maxHp;
+        }
+
+        UpdateHP();
+    }
+
+    // 레벨업에서 능력을 고른 뒤에 부른다. 최대 체력이 늘었으면 현재 체력도 그만큼 같이 늘린다.
+    public void RefreshMaxHp()
+    {
+        int newMaxHp = PlayerAbilities.Current.GetMaxHp(baseMaxHp);
+
+        hp += newMaxHp - maxHp;
+        maxHp = newMaxHp;
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.SetPlayerHP(hp);
         }
 
         UpdateHP();

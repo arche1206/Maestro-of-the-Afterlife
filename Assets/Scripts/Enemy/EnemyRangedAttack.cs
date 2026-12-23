@@ -26,15 +26,13 @@ public class EnemyRangedAttack : MonoBehaviour
         if (timer >= attackInterval)
         {
             timer = 0;
-            Shoot();
+            Shoot((player.position - firePoint.position).normalized);
         }
     }
 
-    void Shoot()
+    // 보스전에서는 BossManager가 패턴 차례에 방향을 정해서 직접 부른다.
+    public void Shoot(Vector2 dir)
     {
-        Vector2 dir =
-            (player.position - firePoint.position).normalized;
-
         ShootOne(dir, 0);
         ShootOne(dir, 15);
         ShootOne(dir, -15);

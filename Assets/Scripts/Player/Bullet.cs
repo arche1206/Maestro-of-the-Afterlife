@@ -3,6 +3,11 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     public float speed = 10f;
+
+    // 쏠 때 PlayerAttack이 정해 준다.
+    [HideInInspector] public float damage = 1f;
+    [HideInInspector] public bool pierce = false;
+
     private Vector2 direction;
 
     public void SetDirection(Vector2 dir)
@@ -24,10 +29,13 @@ public class Bullet : MonoBehaviour
 
             if (enemyHealth != null)
             {
-                enemyHealth.TakeDamage(1);
+                enemyHealth.TakeDamage(damage);
             }
 
-            Destroy(gameObject);
+            // 관통이 있으면 사라지지 않고 뒤에 있는 적까지 맞힌다.
+            if (!pierce)
+                Destroy(gameObject);
+
             return;
         }
 
@@ -35,8 +43,10 @@ public class Bullet : MonoBehaviour
 
         if (scoreFragment != null)
         {
-            scoreFragment.TakeDamage(1);
-            Destroy(gameObject);
+            scoreFragment.TakeDamage(damage);
+
+            if (!pierce)
+                Destroy(gameObject);
         }
     }
 }

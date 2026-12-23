@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class ScoreFragmentHealth : MonoBehaviour
 {
-    public int maxHP = 10;
-    public int hp = 10;
+    public float maxHP = 10f;
+    public float hp = 10f;
 
     [SerializeField] private float healthBarHeight = 0.8f;
 
@@ -17,7 +17,7 @@ public class ScoreFragmentHealth : MonoBehaviour
         healthBar = HealthBar.Create(transform, healthBarHeight);
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage)
     {
         if (destroyed)
             return;
@@ -25,11 +25,12 @@ public class ScoreFragmentHealth : MonoBehaviour
         hp -= damage;
 
         if (healthBar != null)
-            healthBar.SetRatio((float)hp / maxHP);
+            healthBar.SetRatio(hp / maxHP);
 
-        if (hp <= 0)
+        // 공격력에 소수가 섞이면 계산 오차로 0 대신 0.0000001 같은 값이 남을 수 있다.
+        if (hp <= 0.001f)
         {
-            hp = 0;
+            hp = 0f;
             DestroyFragment();
         }
     }

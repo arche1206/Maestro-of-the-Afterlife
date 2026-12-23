@@ -28,6 +28,6 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        rb.velocity = moveInput * moveSpeed;
+        rb.velocity = moveInput * moveSpeed * PlayerAbilities.Current.moveSpeedRate;
     }
 }

@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    public int hp = 3;
+    public float hp = 3f;
 
     private bool isDead = false;
 
-    private int maxHp;
+    private float maxHp;
     private HealthBar healthBar;
 
     void Awake()
@@ -25,7 +25,7 @@ public class EnemyHealth : MonoBehaviour
         healthBar = HealthBar.Create(transform, top + 0.35f);
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage)
     {
         if (isDead)
             return;
@@ -33,9 +33,10 @@ public class EnemyHealth : MonoBehaviour
         hp -= damage;
 
         if (healthBar != null)
-            healthBar.SetRatio((float)hp / maxHp);
+            healthBar.SetRatio(hp / maxHp);
 
-        if (hp <= 0)
+        // 공격력에 소수가 섞이면 계산 오차로 0 대신 0.0000001 같은 값이 남을 수 있다.
+        if (hp <= 0.001f)
         {
             isDead = true;
 

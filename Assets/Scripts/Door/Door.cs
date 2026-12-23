@@ -23,6 +23,10 @@ public class Door : MonoBehaviour
         if (!playerInRange)
             return;
 
+        // 레벨업 능력을 고르기 전에 다음 스테이지로 넘어가는 것을 막는다.
+        if (LevelUpUI.Instance != null && LevelUpUI.Instance.IsLevelingUp)
+            return;
+
         if (choices == null)
             return;
 

@@ -22,7 +22,7 @@ public class GameManager : MonoBehaviour
 
     public void SetPlayerHP(int hp)
     {
-        playerHP = Mathf.Clamp(hp, 0, playerMaxHP);
+        playerHP = Mathf.Clamp(hp, 0, GetMaxHP());
     }
 
     public int GetPlayerHP()
@@ -30,20 +30,26 @@ public class GameManager : MonoBehaviour
         return playerHP;
     }
 
+    // 레벨업에서 고른 능력으로 늘어난 만큼을 더한 최대 체력. playerMaxHP는 처음 값 그대로 둔다.
+    public int GetMaxHP()
+    {
+        return PlayerAbilities.Current.GetMaxHp(playerMaxHP);
+    }
+
     public void SetMaxHP(int maxHp)
     {
         playerMaxHP = maxHp;
 
-        if (playerHP > playerMaxHP)
-            playerHP = playerMaxHP;
+        if (playerHP > GetMaxHP())
+            playerHP = GetMaxHP();
     }
 
     public void HealPlayer(int amount)
     {
         playerHP += amount;
 
-        if (playerHP > playerMaxHP)
-            playerHP = playerMaxHP;
+        if (playerHP > GetMaxHP())
+            playerHP = GetMaxHP();
     }
 
     // 게임 오버나 클리어 화면에서 로비로 돌아갈 때 쓴다.
@@ -51,6 +57,9 @@ public class GameManager : MonoBehaviour
     public static void ReturnToLobby()
     {
         Time.timeScale = 1f;
+
+        // 레벨업으로 고른 능력은 한 판 동안만 이어진다.
+        PlayerAbilities.Reset();
 
         if (Instance != null)
             Instance.playerHP = Instance.playerMaxHP;
@@ -62,7 +71,7 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
 
-        playerHP = playerMaxHP;
+        playerHP = GetMaxHP();
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }

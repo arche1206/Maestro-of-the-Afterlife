@@ -40,5 +40,7 @@ public class GameOverUI : MonoBehaviour
         GetComponent<Canvas>().sortingOrder = 100;
 
         Time.timeScale = 0f;
+
+        RankingUI.ShowInGameOver();
     }
 }
